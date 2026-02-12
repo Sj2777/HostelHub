@@ -69,6 +69,7 @@ async function getMeHandler(request: AuthenticatedRequest) {
             user: {
                 ...userWithoutPassword,
                 _id: user.id, // maintain compatibility
+                studentId: studentData ? (studentData.id || studentData) : null,
                 canAccessDashboard: user.can_access_dashboard
             },
             student: studentData

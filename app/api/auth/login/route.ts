@@ -83,7 +83,8 @@ export async function POST(request: NextRequest) {
             success: true,
             user: {
                 ...userWithoutPassword,
-                _id: user.id, // map id to _id for frontend compatibility if needed
+                _id: user.id,
+                studentId: studentData, // studentData is the UUID from students table
                 canAccessDashboard: user.can_access_dashboard
             },
             student: studentData,
