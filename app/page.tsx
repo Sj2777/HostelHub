@@ -8,7 +8,7 @@ import Link from 'next/link';
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background text-foreground transition-colors duration-500">
       {/* Premium Hero with Role Selection */}
       <section className="relative pt-32 pb-20 px-6 overflow-hidden">
         {/* Abstract Background Blobs */}
@@ -18,16 +18,16 @@ export default function LandingPage() {
         </div>
 
         <div className="max-w-7xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-md border border-gray-100 shadow-sm mb-8 animate-fade-in">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-card/50 backdrop-blur-md border border-border mt-8 mb-8 animate-fade-in shadow-glass">
             <span className="flex h-2 w-2 rounded-full bg-primary animate-ping" />
-            <span className="text-xs font-black uppercase tracking-widest text-dark-light">The Future of Campus Housing</span>
+            <span className="text-xs font-black uppercase tracking-widest text-muted-foreground">The Future of Campus Housing</span>
           </div>
 
-          <h1 className="text-5xl md:text-8xl font-black text-dark mb-8 tracking-tighter leading-[0.9]">
-            Your Journey <br /> Starts <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-accent">Right Here.</span>
+          <h1 className="text-5xl md:text-8xl font-black mb-8 tracking-tighter leading-[0.9] text-foreground">
+            Your Journey <br /> Starts <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-400 to-indigo-500">Right Here.</span>
           </h1>
 
-          <p className="max-w-2xl mx-auto text-xl text-dark-light font-medium mb-16 leading-relaxed">
+          <p className="max-w-2xl mx-auto text-xl text-muted-foreground font-medium mb-16 leading-relaxed">
             Choose your portal to begin. Whether you're finding a home, managing a block, or governing the platform, we've got you covered.
           </p>
 
@@ -35,13 +35,13 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-24">
             {/* Student Card */}
             <Link href="/auth/login?role=Student" className="group">
-              <div className="h-full p-10 bg-white rounded-[3rem] shadow-xl hover:shadow-2xl transition-all duration-500 border border-gray-100 relative overflow-hidden group-hover:-translate-y-2">
+              <div className="h-full p-10 bg-card rounded-[3rem] shadow-glass hover:shadow-floating hover:border-primary/50 transition-all duration-500 border border-border relative overflow-hidden group-hover:-translate-y-2">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-700" />
                 <div className="w-20 h-20 bg-primary/10 text-primary rounded-[2rem] flex items-center justify-center mb-8 mx-auto group-hover:scale-110 transition-all">
                   <UserCircle size={40} strokeWidth={2.5} />
                 </div>
-                <h3 className="text-3xl font-black text-dark mb-4 tracking-tight">I'm a Student</h3>
-                <p className="text-dark-light font-medium mb-8">Browse verified hostels, take virtual tours, and apply in seconds.</p>
+                <h3 className="text-3xl font-black text-foreground mb-4 tracking-tight">I'm a Student</h3>
+                <p className="text-muted-foreground font-medium mb-8">Browse verified hostels, take virtual tours, and apply in seconds.</p>
                 <div className="inline-flex items-center gap-2 font-black text-primary uppercase tracking-widest text-sm">
                   Find Hostels <ArrowRight size={18} />
                 </div>
@@ -50,14 +50,14 @@ export default function LandingPage() {
 
             {/* Warden Card */}
             <Link href="/auth/login?role=Warden" className="group">
-              <div className="h-full p-10 bg-white rounded-[3rem] shadow-xl hover:shadow-2xl transition-all duration-500 border border-gray-100 relative overflow-hidden group-hover:-translate-y-2">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-700" />
-                <div className="w-20 h-20 bg-secondary/10 text-secondary rounded-[2rem] flex items-center justify-center mb-8 mx-auto group-hover:scale-110 transition-all">
+              <div className="h-full p-10 bg-card rounded-[3rem] shadow-glass hover:shadow-floating transition-all duration-500 border border-border relative overflow-hidden group-hover:-translate-y-2">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-700" />
+                <div className="w-20 h-20 bg-primary/10 text-primary rounded-[2rem] flex items-center justify-center mb-8 mx-auto group-hover:scale-110 transition-all">
                   <ShieldCheck size={40} strokeWidth={2.5} />
                 </div>
-                <h3 className="text-3xl font-black text-dark mb-4 tracking-tight">I'm a Warden</h3>
-                <p className="text-dark-light font-medium mb-8">Manage student applications, mess menus, and block notices effortlessly.</p>
-                <div className="inline-flex items-center gap-2 font-black text-secondary uppercase tracking-widest text-sm">
+                <h3 className="text-3xl font-black text-foreground mb-4 tracking-tight">I'm a Warden</h3>
+                <p className="text-muted-foreground font-medium mb-8">Manage student applications, mess menus, and block notices effortlessly.</p>
+                <div className="inline-flex items-center gap-2 font-black text-primary uppercase tracking-widest text-sm">
                   Warden Portal <ArrowRight size={18} />
                 </div>
               </div>
@@ -65,14 +65,14 @@ export default function LandingPage() {
 
             {/* Admin Card */}
             <Link href="/auth/login?role=Admin" className="group">
-              <div className="h-full p-10 bg-white rounded-[3rem] shadow-xl hover:shadow-2xl transition-all duration-500 border border-gray-100 relative overflow-hidden group-hover:-translate-y-2">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-700" />
-                <div className="w-20 h-20 bg-accent/10 text-accent rounded-[2rem] flex items-center justify-center mb-8 mx-auto group-hover:scale-110 transition-all">
+              <div className="h-full p-10 bg-card rounded-[3rem] shadow-glass hover:shadow-floating transition-all duration-500 border border-border relative overflow-hidden group-hover:-translate-y-2">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-700" />
+                <div className="w-20 h-20 bg-primary/10 text-primary rounded-[2rem] flex items-center justify-center mb-8 mx-auto group-hover:scale-110 transition-all">
                   <LayoutDashboard size={40} strokeWidth={2.5} />
                 </div>
-                <h3 className="text-3xl font-black text-dark mb-4 tracking-tight">Platform Admin</h3>
-                <p className="text-dark-light font-medium mb-8">Oversee all hostels, verify new registrations, and manage system health.</p>
-                <div className="inline-flex items-center gap-2 font-black text-accent uppercase tracking-widest text-sm">
+                <h3 className="text-3xl font-black text-foreground mb-4 tracking-tight">Platform Admin</h3>
+                <p className="text-muted-foreground font-medium mb-8">Oversee all hostels, verify new registrations, and manage system health.</p>
+                <div className="inline-flex items-center gap-2 font-black text-primary uppercase tracking-widest text-sm">
                   Console Access <ArrowRight size={18} />
                 </div>
               </div>
@@ -87,9 +87,9 @@ export default function LandingPage() {
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
             <div className="max-w-xl">
               <span className="text-primary font-black uppercase tracking-widest text-sm mb-4 block">Top Picks</span>
-              <h2 className="text-4xl md:text-6xl font-black text-dark tracking-tight">Browse Premium <span className="text-primary italic">Live</span> Blocks</h2>
+              <h2 className="text-4xl md:text-6xl font-black text-foreground tracking-tight">Browse Premium <span className="text-primary italic">Live</span> Blocks</h2>
             </div>
-            <Link href="/search" className="px-10 py-5 bg-dark text-white rounded-2xl font-black uppercase tracking-widest text-sm hover:bg-primary transition-all shadow-xl flex items-center gap-3">
+            <Link href="/search" className="px-10 py-5 bg-primary text-primary-foreground rounded-2xl font-black uppercase tracking-widest text-sm hover:brightness-110 transition-all shadow-xl flex items-center gap-3">
               Explore All <Search size={20} />
             </Link>
           </div>
@@ -100,10 +100,10 @@ export default function LandingPage() {
       {/* Map Preview Section - Placeholder for Google Maps */}
       <section className="py-24 px-6 bg-light overflow-hidden">
         <div className="max-w-7xl mx-auto text-center mb-16">
-          <h2 className="text-4xl font-black text-dark mb-4">Hostels Near You</h2>
-          <p className="text-dark-light font-medium">Use our interactive map to find the perfect location.</p>
+          <h2 className="text-4xl font-black text-foreground mb-4">Hostels Near You</h2>
+          <p className="text-muted-foreground font-medium">Use our interactive map to find the perfect location.</p>
         </div>
-        <div className="max-w-7xl mx-auto bg-white rounded-[4rem] h-[600px] shadow-2xl border-8 border-white relative overflow-hidden group cursor-pointer">
+        <div className="max-w-7xl mx-auto bg-card rounded-[4rem] h-[600px] shadow-glass border-8 border-card relative overflow-hidden group cursor-pointer">
           <MapComponent />
         </div>
       </section>
@@ -115,13 +115,13 @@ export default function LandingPage() {
       </div>
 
       {/* How It Works with Premium Icons */}
-      <section className="py-24 px-6 bg-white">
+      <section className="py-24 px-6 bg-card border-y border-border">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-20">
-            <h2 className="text-4xl md:text-5xl font-black text-dark mb-4 tracking-tight leading-tight">
+            <h2 className="text-4xl md:text-5xl font-black text-foreground mb-4 tracking-tight leading-tight">
               Finding a hostel should be <span className="text-primary italic">simple.</span>
             </h2>
-            <p className="text-xl text-dark-light font-medium">Three easy steps to your new campus life.</p>
+            <p className="text-xl text-muted-foreground font-medium">Three easy steps to your new campus life.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-16 relative">

@@ -56,11 +56,11 @@ export default function LoginPage() {
     };
 
     return (
-        <div className="min-h-screen bg-light flex items-center justify-center px-6 relative overflow-hidden">
+        <div className="min-h-screen bg-background flex items-center justify-center px-6 relative overflow-hidden">
             {/* Background Decorative Elements */}
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-0">
-                <div className="absolute top-[-10%] right-[-5%] w-96 h-96 bg-primary/20 rounded-full blur-[120px]" />
-                <div className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-secondary/20 rounded-full blur-[120px]" />
+                <div className="absolute top-[-10%] right-[-5%] w-96 h-96 bg-primary/10 rounded-full blur-[120px]" />
+                <div className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px]" />
             </div>
 
             <div className="relative z-10 max-w-md w-full">
@@ -72,7 +72,7 @@ export default function LoginPage() {
                     <p className="text-dark-light font-medium text-lg">Login to access your personalized portal</p>
                 </div>
 
-                <div className="bg-white/80 backdrop-blur-2xl rounded-[3rem] p-10 shadow-2xl border border-white relative">
+                <div className="bg-card/50 backdrop-blur-2xl rounded-[3rem] p-10 shadow-glass border border-border relative">
                     {error && (
                         <div className="mb-6 p-4 bg-danger/10 border border-danger/20 text-danger rounded-2xl text-sm font-bold flex items-center gap-3">
                             <ShieldCheck size={20} />
@@ -88,7 +88,7 @@ export default function LoginPage() {
                                 <input
                                     type="email"
                                     required
-                                    className="w-full pl-12 pr-4 py-4 bg-light/50 border-none rounded-2xl focus:ring-2 focus:ring-primary transition-all font-medium text-dark"
+                                    className="w-full pl-12 pr-4 py-4 bg-muted/50 border border-border/50 rounded-2xl focus:ring-2 focus:ring-primary transition-all font-medium text-foreground placeholder:text-muted-foreground/50"
                                     placeholder="your@email.com"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
@@ -103,7 +103,7 @@ export default function LoginPage() {
                                 <input
                                     type="password"
                                     required
-                                    className="w-full pl-12 pr-4 py-4 bg-light/50 border-none rounded-2xl focus:ring-2 focus:ring-primary transition-all font-medium text-dark"
+                                    className="w-full pl-12 pr-4 py-4 bg-muted/50 border border-border/50 rounded-2xl focus:ring-2 focus:ring-primary transition-all font-medium text-foreground placeholder:text-muted-foreground/50"
                                     placeholder="••••••••"
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
@@ -122,7 +122,7 @@ export default function LoginPage() {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full py-5 bg-dark text-white rounded-[1.5rem] font-black text-xl uppercase tracking-widest hover:bg-primary hover:scale-[1.02] transition-all shadow-xl shadow-primary/20 flex items-center justify-center gap-4 disabled:opacity-50"
+                            className="w-full py-5 bg-primary text-primary-foreground rounded-[1.5rem] font-black text-xl uppercase tracking-widest hover:brightness-110 hover:scale-[1.02] transition-all shadow-xl shadow-primary/20 flex items-center justify-center gap-4 disabled:opacity-50"
                         >
                             {loading ? (
                                 <Loader2 className="animate-spin" />
@@ -143,28 +143,31 @@ export default function LoginPage() {
                 </div>
 
                 {/* Role Switcher Hint (For Demo Purpose) */}
-                <div className="mt-8 p-6 bg-white/50 backdrop-blur-sm rounded-[2rem] border border-white/50">
-                    <p className="text-xs font-black text-dark-light uppercase tracking-widest mb-4 flex items-center gap-2">
+                <div className="mt-8 p-6 bg-card/30 backdrop-blur-sm rounded-[2rem] border border-border/50 shadow-glass">
+                    <p className="text-xs font-black text-muted-foreground uppercase tracking-widest mb-4 flex items-center gap-2">
                         <UserCircle size={14} /> Quick Login (Demo)
                     </p>
                     <div className="flex flex-wrap gap-2">
                         <button
-                            onClick={() => { setEmail('rahul@student.com'); setPassword('password123'); }}
-                            className="px-4 py-2 bg-white/80 hover:bg-white rounded-xl text-xs font-bold text-dark shadow-sm transition-all border border-gray-100 flex items-center gap-1"
+                            type="button"
+                            onClick={() => { setEmail('student1@example.com'); setPassword('password123'); }}
+                            className="px-4 py-2 bg-card hover:bg-muted rounded-xl text-xs font-bold text-foreground shadow-sm transition-all border border-border flex items-center gap-1"
                         >
                             <LayoutDashboard size={12} className="text-primary" /> Student
                         </button>
                         <button
-                            onClick={() => { setEmail('rajesh@hostel.com'); setPassword('password123'); }}
-                            className="px-4 py-2 bg-white/80 hover:bg-white rounded-xl text-xs font-bold text-dark shadow-sm transition-all border border-gray-100 flex items-center gap-1"
+                            type="button"
+                            onClick={() => { setEmail('warden.a@example.com'); setPassword('password123'); }}
+                            className="px-4 py-2 bg-card hover:bg-muted rounded-xl text-xs font-bold text-foreground shadow-sm transition-all border border-border flex items-center gap-1"
                         >
-                            < ShieldCheck size={12} className="text-secondary" /> Warden
+                            <ShieldCheck size={12} className="text-primary" /> Warden
                         </button>
                         <button
+                            type="button"
                             onClick={() => { setEmail('admin@hostelhub.com'); setPassword('password123'); }}
-                            className="px-4 py-2 bg-white/80 hover:bg-white rounded-xl text-xs font-bold text-dark shadow-sm transition-all border border-gray-100 flex items-center gap-1"
+                            className="px-4 py-2 bg-card hover:bg-muted rounded-xl text-xs font-bold text-foreground shadow-sm transition-all border border-border flex items-center gap-1"
                         >
-                            <ShieldCheck size={12} className="text-accent" /> Admin
+                            <ShieldCheck size={12} className="text-primary" /> Admin
                         </button>
                     </div>
                 </div>

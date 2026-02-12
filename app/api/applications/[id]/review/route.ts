@@ -21,14 +21,18 @@ export async function PATCH(
 
         await client.query('BEGIN');
 
-        // Update Application
-        const updateAppRes = await client.query(
-            `UPDATE hostel_applications 
-             SET status = $1, notes = $2, reviewed_by = $3, reviewed_date = NOW()
-             WHERE id = $4
-             RETURNING *`,
-            [status, notes, wardenId, id]
-        );
+        // Update application status
+        const updateQuery = status === 'Accepted'
+            ? `UPDATE hostel_applications
+               SET status = $1, payment_status = 'Pending', reviewed_by = $2, reviewed_date = NOW(), notes = $3
+               WHERE id = $4
+               RETURNING *`
+            : `UPDATE hostel_applications
+               SET status = $1, reviewed_by = $2, reviewed_date = NOW(), notes = $3
+               WHERE id = $4
+               RETURNING *`;
+
+        const updateAppRes = await client.query(updateQuery, [status, wardenId, notes, id]);
 
         if (updateAppRes.rowCount === 0) {
             await client.query('ROLLBACK');

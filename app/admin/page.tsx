@@ -7,6 +7,7 @@ import {
     ArrowUpRight, Users, Star, Loader2, MoreVertical
 } from 'lucide-react';
 import Link from 'next/link';
+import { ModeToggle } from '@/components/ThemeToggle';
 
 export default function AdminPortal() {
     const [hostels, setHostels] = useState<any[]>([]);
@@ -73,22 +74,23 @@ export default function AdminPortal() {
     return (
         <div className="min-h-screen bg-[#F8FAFC]">
             {/* Sidebar / Header Nav */}
-            <div className="bg-dark text-white py-6 px-12 flex justify-between items-center shadow-xl">
+            <div className="bg-white dark:bg-card text-foreground py-6 px-12 flex justify-between items-center shadow-sm border-b border-gray-100 dark:border-white/5">
                 <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center shadow-lg shadow-primary/20">
+                    <div className="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center shadow-lg shadow-primary/20 text-white">
                         <ShieldCheck size={28} />
                     </div>
                     <div>
-                        <h1 className="text-2xl font-black tracking-tight">Admin Console</h1>
-                        <p className="text-xs text-white/50 font-bold uppercase tracking-widest">Marketplace Orchestrator</p>
+                        <h1 className="text-2xl font-black tracking-tight text-dark">Admin Console</h1>
+                        <p className="text-xs text-dark-light font-bold uppercase tracking-widest">Marketplace Orchestrator</p>
                     </div>
                 </div>
                 <div className="flex items-center gap-6">
+                    <ModeToggle />
                     <div className="text-right hidden md:block">
-                        <p className="text-sm font-bold">University Administrator</p>
-                        <p className="text-xs text-white/50">admin@hostelhub.com</p>
+                        <p className="text-sm font-bold text-dark">University Administrator</p>
+                        <p className="text-xs text-dark-light font-medium">admin@hostelhub.com</p>
                     </div>
-                    <div className="w-12 h-12 bg-white/10 rounded-full border border-white/20 flex items-center justify-center font-bold">
+                    <div className="w-12 h-12 bg-primary/10 text-primary rounded-full border border-primary/20 flex items-center justify-center font-bold">
                         A
                     </div>
                 </div>
@@ -183,8 +185,8 @@ export default function AdminPortal() {
                                         <div className="text-center">
                                             <p className="text-[10px] font-black text-dark-light uppercase tracking-tighter mb-1">Status</p>
                                             <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${hostel.approvalStatus === 'Approved' ? 'bg-success/10 text-success' :
-                                                    hostel.approvalStatus === 'Pending' ? 'bg-accent/10 text-accent' :
-                                                        'bg-danger/10 text-danger'
+                                                hostel.approvalStatus === 'Pending' ? 'bg-accent/10 text-accent' :
+                                                    'bg-danger/10 text-danger'
                                                 }`}>
                                                 {hostel.approvalStatus}
                                             </span>

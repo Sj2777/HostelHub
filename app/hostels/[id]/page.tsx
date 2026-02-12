@@ -40,7 +40,7 @@ interface Hostel {
     };
     rooms?: {
         roomNumber: string;
-        status: 'Available' | 'Full';
+        status: 'Available' | 'Full' | 'Booked';
         occupants: number;
         capacity: number;
     }[];
@@ -273,6 +273,10 @@ export default function HostelDetailsPage() {
                                         <span className="text-xs font-black uppercase text-dark-light">Full</span>
                                     </div>
                                     <div className="flex items-center gap-2">
+                                        <div className="w-4 h-4 rounded-full bg-yellow-400 shadow-inner" />
+                                        <span className="text-xs font-black uppercase text-dark-light">Booked</span>
+                                    </div>
+                                    <div className="flex items-center gap-2">
                                         <div className="w-4 h-4 rounded-full bg-success shadow-inner" />
                                         <span className="text-xs font-black uppercase text-dark-light">Available</span>
                                     </div>
@@ -287,13 +291,16 @@ export default function HostelDetailsPage() {
                                             className={`aspect-square rounded-xl flex flex-col items-center justify-center p-2 border-2 transition-all hover:scale-110 cursor-help group/room relative
                                                 ${room.status === 'Full'
                                                     ? 'bg-danger/10 border-danger text-danger'
-                                                    : 'bg-success/10 border-success text-success shadow-xl shadow-success/10'}`}
+                                                    : room.status === 'Booked'
+                                                        ? 'bg-yellow-50 border-yellow-400 text-yellow-700 shadow-xl shadow-yellow-400/20'
+                                                        : 'bg-success/10 border-success text-success shadow-xl shadow-success/10'}`}
                                         >
                                             <span className="text-[10px] font-black">{room.roomNumber}</span>
 
                                             {/* Tooltip */}
                                             <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-3 py-2 bg-dark text-white rounded-lg text-[10px] whitespace-nowrap opacity-0 group-hover/room:opacity-100 transition-opacity z-50 pointer-events-none">
                                                 Room {room.roomNumber} • {room.status} • {room.occupants}/{room.capacity} Beds
+                                                {room.status === 'Booked' && ' • Payment Pending'}
                                             </div>
                                         </div>
                                     ))

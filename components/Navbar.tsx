@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Menu, X, GraduationCap, User, LogOut, LayoutDashboard, ShieldCheck, Home, ArrowRight } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { ModeToggle } from './ThemeToggle';
 
 export default function Navbar() {
@@ -11,6 +11,12 @@ export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const [user, setUser] = useState<any>(null);
     const router = useRouter();
+    const pathname = usePathname();
+
+    // Hide navbar on portal pages to avoid overlap with local headers
+    const isPortalPage = pathname.startsWith('/admin') ||
+        pathname.startsWith('/warden') ||
+        pathname.startsWith('/dashboard');
 
     useEffect(() => {
         const handleScroll = () => {
@@ -34,8 +40,10 @@ export default function Navbar() {
         router.push('/');
     };
 
+    if (isPortalPage) return null;
+
     return (
-        <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled || isMenuOpen ? 'bg-white/95 backdrop-blur-md shadow-card py-4' : 'bg-white/90 backdrop-blur-sm shadow-sm py-6'
+        <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled || isMenuOpen ? 'bg-background/80 backdrop-blur-xl shadow-glass py-4 border-b border-border/50' : 'bg-transparent py-6'
             }`}>
             <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
                 {/* Logo */}

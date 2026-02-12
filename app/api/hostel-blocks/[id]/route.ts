@@ -48,25 +48,53 @@ export async function GET(
             photos: [] // Placeholder
         }));
 
-        // Mock Rooms Data based on counts
+        // Fetch applications for this hostel to determine booked rooms
+        const applicationsRes = await pool.query(
+            `SELECT status, payment_status 
+             FROM hostel_applications 
+             WHERE hostel_block_id = $1 AND status = 'Accepted'`,
+            [id]
+        );
+
+        // Count rooms by status
+        const bookedCount = applicationsRes.rows.filter(app => app.payment_status === 'Pending').length;
+        const paidCount = applicationsRes.rows.filter(app => app.payment_status === 'Paid').length;
+
+        // Generate room entries based ONLY on application data
         const rooms = [];
         const capacityPerRoom = 2; // Assumption
         const total = row.total_rooms;
-        const available = row.available_rooms;
-        const occupied = row.occupied_rooms || (total - available);
 
-        // Generate room entries
         for (let i = 0; i < total; i++) {
             const roomNum = 100 + i + 1;
-            // Simple logic: first 'occupied' rooms are Full
-            const isFull = i < occupied;
+
+            // Determine room status based ONLY on application payment data
+            let status = 'Available';
+            let occupants = 0;
+
+            if (i < paidCount) {
+                // Rooms with completed payments are Full (RED)
+                status = 'Full';
+                occupants = capacityPerRoom;
+            } else if (i < paidCount + bookedCount) {
+                // Rooms with pending payments are Booked (YELLOW)
+                status = 'Booked';
+                occupants = 0; // Not yet occupied
+            }
+            // else: status remains 'Available' (GREEN)
+
             rooms.push({
                 roomNumber: roomNum.toString(),
-                status: isFull ? 'Full' : 'Available',
-                occupants: isFull ? capacityPerRoom : 0,
+                status: status,
+                occupants: occupants,
                 capacity: capacityPerRoom
             });
         }
+
+        // Calculate actual availability based on application data
+        const actualOccupiedRooms = paidCount; // Only paid rooms are truly occupied
+        const actualBookedRooms = bookedCount; // Booked but not yet occupied
+        const actualAvailableRooms = total - paidCount - bookedCount; // Remaining rooms
 
         const hostel = {
             _id: row.id,
@@ -74,8 +102,8 @@ export async function GET(
             type: row.type,
             description: row.description,
             totalRooms: row.total_rooms,
-            availableRooms: row.available_rooms,
-            occupiedRooms: row.occupied_rooms,
+            availableRooms: actualAvailableRooms, // Updated to match visual
+            occupiedRooms: actualOccupiedRooms, // Updated to match visual
             location: row.location,
             rating: parseFloat(row.rating),
             virtualTourUrl: row.virtual_tour_url,

@@ -8,11 +8,12 @@ import {
     Calendar, CheckCircle, XCircle
 } from 'lucide-react';
 import Link from 'next/link';
+import { ModeToggle } from '@/components/ThemeToggle';
 
 export default function WardenPortal() {
     const [applications, setApplications] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
-    const [filter, setFilter] = useState('Pending');
+    const [filter, setFilter] = useState('All');
     const [stats, setStats] = useState({
         pending: 0,
         enrolled: 0,
@@ -76,7 +77,7 @@ export default function WardenPortal() {
     return (
         <div className="min-h-screen bg-light">
             {/* Header */}
-            <header className="bg-white border-b border-gray-100 py-6 px-12 shadow-sm sticky top-0 z-40">
+            <header className="bg-white dark:bg-card border-b border-gray-100 dark:border-white/5 py-6 px-12 shadow-sm sticky top-0 z-40 backdrop-blur-md">
                 <div className="max-w-7xl mx-auto flex justify-between items-center">
                     <div className="flex items-center gap-4">
                         <div className="w-12 h-12 bg-secondary rounded-2xl flex items-center justify-center text-white shadow-lg shadow-secondary/20">
@@ -88,11 +89,12 @@ export default function WardenPortal() {
                         </div>
                     </div>
                     <div className="flex items-center gap-4">
-                        <button className="p-3 bg-light rounded-xl hover:bg-gray-200 transition-all relative">
+                        <ModeToggle />
+                        <button className="p-3 bg-light dark:bg-white/5 text-dark rounded-xl hover:bg-gray-200 dark:hover:bg-white/10 transition-all relative">
                             <Bell size={20} className="text-dark-light" />
-                            <span className="absolute top-2 right-2 w-2 h-2 bg-danger rounded-full border-2 border-white"></span>
+                            <span className="absolute top-2 right-2 w-2 h-2 bg-danger rounded-full border-2 border-white dark:border-dark"></span>
                         </button>
-                        <div className="w-12 h-12 bg-dark rounded-full border-4 border-white shadow-xl flex items-center justify-center text-white font-bold">
+                        <div className="w-12 h-12 bg-dark text-background rounded-full border-4 border-white dark:border-white/10 shadow-xl flex items-center justify-center font-bold">
                             R
                         </div>
                     </div>
@@ -125,8 +127,24 @@ export default function WardenPortal() {
                         <div className="flex items-center justify-between mb-8">
                             <h2 className="text-3xl font-black text-dark tracking-tight">Admission Queue</h2>
                             <div className="flex bg-white p-1 rounded-2xl shadow-sm border border-gray-100">
-                                <button className="px-6 py-2 bg-dark text-white rounded-xl text-sm font-bold transition-all shadow-lg">Pending</button>
-                                <button className="px-6 py-2 text-dark-light hover:bg-light rounded-xl text-sm font-bold transition-all">Verified</button>
+                                <button
+                                    onClick={() => setFilter('All')}
+                                    className={`px-6 py-2 rounded-xl text-sm font-bold transition-all ${filter === 'All' ? 'bg-dark text-white shadow-lg' : 'text-dark-light hover:bg-light'}`}
+                                >
+                                    All
+                                </button>
+                                <button
+                                    onClick={() => setFilter('Pending')}
+                                    className={`px-6 py-2 rounded-xl text-sm font-bold transition-all ${filter === 'Pending' ? 'bg-dark text-white shadow-lg' : 'text-dark-light hover:bg-light'}`}
+                                >
+                                    Pending
+                                </button>
+                                <button
+                                    onClick={() => setFilter('Accepted')}
+                                    className={`px-6 py-2 rounded-xl text-sm font-bold transition-all ${filter === 'Accepted' ? 'bg-dark text-white shadow-lg' : 'text-dark-light hover:bg-light'}`}
+                                >
+                                    Accepted
+                                </button>
                             </div>
                         </div>
 
@@ -136,59 +154,78 @@ export default function WardenPortal() {
                             </div>
                         ) : applications.length > 0 ? (
                             <div className="space-y-6">
-                                {applications.filter(a => a.status === 'Pending').map((app) => (
-                                    <div key={app._id} className="bg-white p-8 rounded-[3rem] shadow-sm border border-transparent hover:border-secondary/20 hover:shadow-card transition-all flex flex-col md:flex-row items-center gap-8 group">
-                                        <div className="w-24 h-24 bg-gradient-to-br from-primary/10 to-secondary/10 rounded-[2rem] flex items-center justify-center text-secondary text-4xl font-black shadow-inner group-hover:scale-105 transition-transform">
-                                            {app.studentId?.name?.charAt(0) || 'S'}
-                                        </div>
-                                        <div className="flex-1 text-center md:text-left">
-                                            <div className="flex items-center justify-center md:justify-start gap-3 mb-2">
-                                                <h3 className="text-2xl font-black text-dark">{app.studentId?.name || 'Student Name'}</h3>
-                                                {app.studentId?.feeStatus?.isPaid && (
-                                                    <span className="px-4 py-1.5 bg-success/10 text-success rounded-full text-[10px] font-black uppercase tracking-widest flex items-center gap-1">
-                                                        <CheckCircle size={10} /> Paid
-                                                    </span>
-                                                )}
+                                {applications
+                                    .filter(a => filter === 'All' || a.status === filter)
+                                    .map((app) => {
+                                        // Determine card styling based on payment status
+                                        const isPaymentPending = app.status === 'Accepted' && app.paymentStatus === 'Pending';
+                                        const isPaymentPaid = app.status === 'Accepted' && app.paymentStatus === 'Paid';
+
+                                        const cardClasses = isPaymentPending
+                                            ? 'bg-yellow-50 border-yellow-400 hover:border-yellow-500'
+                                            : isPaymentPaid
+                                                ? 'bg-green-50 border-green-400 hover:border-green-500'
+                                                : 'bg-white border-transparent hover:border-secondary/20';
+
+                                        return (
+                                            <div key={app._id} className={`p-8 rounded-[3rem] shadow-sm border-2 hover:shadow-card transition-all flex flex-col md:flex-row items-center gap-8 group ${cardClasses}`}>
+                                                <div className="w-24 h-24 bg-gradient-to-br from-primary/10 to-secondary/10 rounded-[2rem] flex items-center justify-center text-secondary text-4xl font-black shadow-inner group-hover:scale-105 transition-transform">
+                                                    {app.studentId?.name?.charAt(0) || 'S'}
+                                                </div>
+                                                <div className="flex-1 text-center md:text-left">
+                                                    <div className="flex items-center justify-center md:justify-start gap-3 mb-2">
+                                                        <h3 className="text-2xl font-black text-dark">{app.studentId?.name || 'Student Name'}</h3>
+                                                        {isPaymentPending && (
+                                                            <span className="px-4 py-1.5 bg-yellow-200 text-yellow-800 rounded-full text-[10px] font-black uppercase tracking-widest flex items-center gap-1">
+                                                                <Clock size={10} /> Payment Pending
+                                                            </span>
+                                                        )}
+                                                        {isPaymentPaid && (
+                                                            <span className="px-4 py-1.5 bg-green-200 text-green-800 rounded-full text-[10px] font-black uppercase tracking-widest flex items-center gap-1">
+                                                                <CheckCircle size={10} /> Paid
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                    <div className="flex flex-wrap justify-center md:justify-start gap-4 text-xs font-bold text-dark-light uppercase tracking-widest bg-light/50 inline-flex px-4 py-2 rounded-xl">
+                                                        <span className="text-primary">{app.studentId?.course || 'Engineering'}</span>
+                                                        <span className="w-1 h-1 bg-gray-300 rounded-full my-auto"></span>
+                                                        <span>Year {app.studentId?.year || 1}</span>
+                                                    </div>
+                                                </div>
+                                                <div className="flex gap-4">
+                                                    <button
+                                                        onClick={() => handleReview(app._id, 'Rejected')}
+                                                        disabled={processingId === app._id}
+                                                        className="w-16 h-16 bg-danger/5 text-danger rounded-[1.5rem] flex items-center justify-center hover:bg-danger hover:text-white transition-all shadow-sm border border-danger/10 disabled:opacity-50 disabled:cursor-not-allowed"
+                                                        title="Reject Application"
+                                                    >
+                                                        {processingId === app._id ? (
+                                                            <Loader2 className="animate-spin" size={28} />
+                                                        ) : (
+                                                            <XCircle size={28} />
+                                                        )}
+                                                    </button>
+                                                    <button
+                                                        onClick={() => handleReview(app._id, 'Accepted')}
+                                                        disabled={processingId === app._id}
+                                                        className="px-10 py-5 bg-success text-white rounded-[1.5rem] font-black text-sm uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-xl shadow-success/20 flex items-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                                                    >
+                                                        {processingId === app._id ? (
+                                                            <>
+                                                                <Loader2 className="animate-spin" size={22} />
+                                                                Processing...
+                                                            </>
+                                                        ) : (
+                                                            <>
+                                                                <CheckCircle size={22} />
+                                                                Approve Entry
+                                                            </>
+                                                        )}
+                                                    </button>
+                                                </div>
                                             </div>
-                                            <div className="flex flex-wrap justify-center md:justify-start gap-4 text-xs font-bold text-dark-light uppercase tracking-widest bg-light/50 inline-flex px-4 py-2 rounded-xl">
-                                                <span className="text-primary">{app.studentId?.course || 'Engineering'}</span>
-                                                <span className="w-1 h-1 bg-gray-300 rounded-full my-auto"></span>
-                                                <span>Year {app.studentId?.year || 1}</span>
-                                            </div>
-                                        </div>
-                                        <div className="flex gap-4">
-                                            <button
-                                                onClick={() => handleReview(app._id, 'Rejected')}
-                                                disabled={processingId === app._id}
-                                                className="w-16 h-16 bg-danger/5 text-danger rounded-[1.5rem] flex items-center justify-center hover:bg-danger hover:text-white transition-all shadow-sm border border-danger/10 disabled:opacity-50 disabled:cursor-not-allowed"
-                                                title="Reject Application"
-                                            >
-                                                {processingId === app._id ? (
-                                                    <Loader2 className="animate-spin" size={28} />
-                                                ) : (
-                                                    <XCircle size={28} />
-                                                )}
-                                            </button>
-                                            <button
-                                                onClick={() => handleReview(app._id, 'Accepted')}
-                                                disabled={processingId === app._id}
-                                                className="px-10 py-5 bg-success text-white rounded-[1.5rem] font-black text-sm uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-xl shadow-success/20 flex items-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
-                                            >
-                                                {processingId === app._id ? (
-                                                    <>
-                                                        <Loader2 className="animate-spin" size={22} />
-                                                        Processing...
-                                                    </>
-                                                ) : (
-                                                    <>
-                                                        <CheckCircle size={22} />
-                                                        Approve Entry
-                                                    </>
-                                                )}
-                                            </button>
-                                        </div>
-                                    </div>
-                                ))}
+                                        )
+                                    })}
                             </div>
                         ) : (
                             <div className="bg-white/50 border-4 border-dashed border-gray-100 p-24 rounded-[4rem] text-center">

@@ -98,9 +98,10 @@ module.exports = {
                 '3xl': '24px',
             },
             boxShadow: {
-                'card': '0 4px 12px rgba(43, 108, 176, 0.08)',
-                'floating': '0 8px 24px rgba(43, 108, 176, 0.12)',
-                'elevated': '0 12px 32px rgba(43, 108, 176, 0.15)',
+                'card': '0 8px 30px rgba(0, 0, 0, 0.04)',
+                'floating': '0 20px 50px rgba(0, 0, 0, 0.08)',
+                'elevated': '0 30px 100px rgba(0, 0, 0, 0.12)',
+                'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.04)',
             },
             animation: {
                 'fade-in': 'fadeIn 0.3s ease-in',

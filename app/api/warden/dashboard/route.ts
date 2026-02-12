@@ -54,7 +54,7 @@ export async function GET(request: NextRequest) {
         // Get recent applications with student info
         const applicationsQuery = blockId
             ? `SELECT 
-                ha.id, ha.status, ha.application_data, ha.created_at, ha.hostel_block_id,
+                ha.id, ha.status, ha.payment_status, ha.application_data, ha.created_at, ha.hostel_block_id,
                 s.id as student_id, s.roll_number, s.course, s.year, s.department,
                 u.name, u.email, u.phone
                FROM hostel_applications ha
@@ -64,7 +64,7 @@ export async function GET(request: NextRequest) {
                ORDER BY ha.created_at DESC
                LIMIT 20`
             : `SELECT 
-                ha.id, ha.status, ha.application_data, ha.created_at, ha.hostel_block_id,
+                ha.id, ha.status, ha.payment_status, ha.application_data, ha.created_at, ha.hostel_block_id,
                 s.id as student_id, s.roll_number, s.course, s.year, s.department,
                 u.name, u.email, u.phone
                FROM hostel_applications ha
@@ -78,6 +78,7 @@ export async function GET(request: NextRequest) {
         const applications = applicationsRes.rows.map(row => ({
             _id: row.id,
             status: row.status,
+            paymentStatus: row.payment_status,
             applicationData: row.application_data,
             createdAt: row.created_at,
             hostelBlockId: row.hostel_block_id,

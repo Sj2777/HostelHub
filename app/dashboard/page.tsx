@@ -8,7 +8,8 @@ import ComplaintForm from '@/components/ComplaintForm';
 import ComplaintCard from '@/components/ComplaintCard';
 import MessMenuCard from '@/components/MessMenuCard';
 import NoticeCard from '@/components/NoticeCard';
-import { Building2, Users2, MapPin, Calendar } from 'lucide-react';
+import { Building2, Users2, MapPin, Calendar, LogOut, Home } from 'lucide-react';
+import { ModeToggle } from '@/components/ThemeToggle';
 
 export default function DashboardPage() {
     const router = useRouter();
@@ -83,7 +84,7 @@ export default function DashboardPage() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-light pt-24 flex items-center justify-center">
+            <div className="min-h-screen bg-light pt-12 flex items-center justify-center">
                 <div className="text-center">
                     <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4" />
                     <p className="text-dark-light font-medium">Loading your dashboard...</p>
@@ -93,7 +94,33 @@ export default function DashboardPage() {
     }
 
     return (
-        <div className="min-h-screen bg-light pt-24 pb-12 px-6">
+        <div className="min-h-screen bg-light pt-0 pb-12 px-6">
+            {/* New Sticky Top Bar for Dashboard */}
+            <header className="sticky top-0 z-40 bg-white/80 dark:bg-card/80 backdrop-blur-md border-b border-gray-100 dark:border-white/5 py-4 mb-8 -mx-6 px-6 shadow-sm">
+                <div className="max-w-7xl mx-auto flex justify-between items-center">
+                    <Link href="/" className="flex items-center gap-2 group">
+                        <span className="text-xl font-extrabold tracking-tight text-dark">
+                            Hostel<span className="text-primary">Hub</span>.
+                        </span>
+                    </Link>
+                    <div className="flex items-center gap-4">
+                        <ModeToggle />
+                        <div className="h-6 w-px bg-gray-200 dark:bg-white/10 mx-2" />
+                        <button
+                            onClick={() => {
+                                localStorage.removeItem('user');
+                                localStorage.removeItem('token');
+                                router.push('/');
+                            }}
+                            className="flex items-center gap-2 text-sm font-black text-danger uppercase tracking-widest hover:opacity-80 transition-all"
+                        >
+                            <LogOut size={16} />
+                            Sign Out
+                        </button>
+                    </div>
+                </div>
+            </header>
+
             <div className="max-w-7xl mx-auto">
                 {/* Header */}
                 <div className="mb-8">
